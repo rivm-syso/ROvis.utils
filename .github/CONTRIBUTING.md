@@ -39,13 +39,13 @@ Give maintainers and other contributors time to respond to your issue. This disc
 - There are no conflicts with planned changes
 - The change adheres to Rijksoverheid design guidelines
 
-### 3. Fork and create a branch
+### 3. Create a branch
 
 Once your issue has been discussed and approved:
 
-1. Fork the repository
-2. Create a feature branch from `main`
-3. Name your branch descriptively (e.g., `fix-color-palette`, `add-new-theme`)
+1. If you have write access to the repository, work in the repository itself. Otherwise, fork the repository
+2. Create a branch from the default branch
+3. Name your branch after the issue (see [Git etiquette](#git-etiquette))
 
 ### 4. Make your changes
 
@@ -71,11 +71,62 @@ When coding:
 
 ### 6. Submit a pull request
 
-- Push your branch to your fork
-- Create a pull request targeting the `main` branch
+- Push your branch (to the repository, or to your fork if you don't have write access)
+- Create a pull request targeting the default branch
 - Reference the issue number in your pull request
 - Provide a clear description of what your changes do
 - Include examples or screenshots if applicable
+
+## Git etiquette
+
+### Branches
+
+- One branch per issue. If you have write access, create the branch from the issue page ("Create a branch") so it's named `<issue-number>-<short-description>` and linked to the issue automatically. In a fork, use the same naming.
+- Branch off the latest version of the default branch: pull before you start.
+- Keep branches short-lived and delete them after they're merged.
+
+### Commits
+
+- Keep commits small and focused: one logical change per commit.
+- Write a descriptive commit message in the imperative mood that says *what* changed and *why*: `Fix fallback font when Rijksoverheid Sans is missing`, not `fix` or `lint`.
+- Don't mix formatting or linting changes with functional changes; commit them separately.
+- Run `air format .`, `lintr::lint_package()` and `devtools::check()` before pushing.
+- Never commit secrets, credentials or local files (such as `.Rhistory`, `.Rproj.user/` or `docs/`).
+
+### Pull requests
+
+- Every pull request is linked to an issue (e.g. `Closes #12`) and fills in the pull request template.
+- Keep pull requests small and about one thing. Large changes are easier to review in steps.
+- Open a draft pull request early if you'd like feedback before it's finished.
+- Make sure CI passes before requesting a review.
+- Don't push directly to the default branch; all changes go through a pull request.
+
+### Reviews
+
+- Every pull request needs at least one approving review before it's merged.
+- As a reviewer: be kind and specific, and explain *why*. Make clear which comments must be fixed and which are optional suggestions (for example by starting the comment with "Optional:").
+- As an author: respond to every comment, and only resolve a thread once it's addressed.
+- The author merges the pull request after approval, unless agreed otherwise.
+
+## Releases
+
+`main` is the only long-lived branch. Between releases it has a development version ending in `.9000`. A release is a tag `vX.Y.Z` on `main` with a GitHub release. [R-universe](https://rivm-syso.r-universe.dev) builds the latest release.
+
+### In every pull request
+
+- Add a bullet to `NEWS.md` under the `(development version)` heading for every user-facing change. These bullets become the release notes.
+- Don't change `Version` in `DESCRIPTION`. It only changes in a release pull request.
+- Every `Remotes:` entry for an ROvis package ends in `@*release`, for example `rivm-syso/ROvis.utils@*release`. If you need an unreleased change from another ROvis package, remove `@*release` from that entry and raise the minimum version in `Imports:` to its development version. That package is then released first.
+
+### Making a release (maintainers)
+
+1. Open a release pull request. Run `usethis::use_version()` with `"patch"` (bug fixes only), `"minor"` (new features) or `"major"` (breaking changes). It sets `Version` and renames the `(development version)` heading in `NEWS.md`. Check that every `Remotes:` entry ends in `@*release`.
+2. Merge it after review. `release.yaml` creates the tag and the GitHub release, with the `NEWS.md` section as release notes, and opens a pull request that sets the next development version.
+3. Merge that pull request.
+
+R-universe builds the release within about an hour. If `release.yaml` fails, run `usethis::use_github_release()` on `main` and `usethis::use_dev_version()` in a new pull request.
+
+When several ROvis packages are released together, release them in dependency order: `ROvis.utils`, then `ROvis.table`, `ROvis.ggplot2`, `ROvis.plotly` and `ROvis.echarts`, then `ROvis.shiny`, then `ROvis`.
 
 ## Code standards
 
