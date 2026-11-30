@@ -82,7 +82,7 @@ ro_color <- function(color_name = "hemelblauw", base_colors = NULL) {
     }
   )
 
-  tint_from_names(color_name, base_colors = all_base_colors)
+  unname(tint_from_names(color_name, base_colors = all_base_colors))
 }
 
 #' Resolve color names to hex codes

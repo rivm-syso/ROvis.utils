@@ -7,7 +7,7 @@ test_that("ro_color only accepts existing color_name", {
   # )
 
   expect_identical(
-    as.character(ro_color("donkergeel")),
+    ro_color("donkergeel"),
     "#ffb612"
   )
 })
