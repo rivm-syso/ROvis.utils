@@ -11,7 +11,7 @@
 #' * "gender_con": gender conventional
 #' * "gender_unc": gender unconventional
 #' * "greys": all 7 grey tints
-#' @param custom_colrs default = NULL, only used when custom palette_name is defined. handy for `ro_show_colors()`.
+#' @param custom_colors default = NULL, only used when custom palette_name is defined. handy for `ro_show_colors()`.
 #' @family ggplot2
 #' @family ggplotly
 #' @family plotly
