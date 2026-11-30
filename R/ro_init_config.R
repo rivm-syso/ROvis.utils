@@ -12,13 +12,15 @@
 #' }
 #'
 #' @param institute Character string giving the institute name to use.
-#'   Defaults to `"Default"`. Overridden by `ROVIS_STYLE` if present and
+#'   Defaults to `"RIVM"`. Overridden by `ROVIS_STYLE` if present and
 #'   `ignore_env = FALSE`.
 #' @param config_path Character string giving the path to the YAML
 #'   configuration file. Defaults to `"inst/extdata/RO_instituten.yaml"`.
 #'   Overridden by `ROVIS_STYLE_LOCATION` if present and `ignore_env = FALSE`.
 #' @param ignore_env Logical, default `FALSE`. If `TRUE`, environment
 #'   variables are ignored and only the function arguments are used.
+#'
+#' @param .from_load Boolean, internal use only.
 #'
 #' @return Invisibly returns the institute-specific configuration list
 #'   (colors, palettes, etc.), and also stores it in the package-level
@@ -43,18 +45,25 @@
 #'
 #' @export
 ro_init_config <- function(
-  institute = "Default",
+  institute = "RIVM",
   config_path = "inst/extdata/",
-  ignore_env = FALSE
+  ignore_env = FALSE,
+  .from_load = FALSE
 ) {
-  cli_inform("Initialising ROvis...")
+  cli_inform(
+    "Initialising ROvis...",
+    .frequency = if (.from_load) "once" else "always",
+    .frequency_id = "rovis_init_welcome",
+    class = "packageStartupMessage"
+  )
 
   # TODO: Add extra logic to get and set env, and pick config file / location from there.
   # TODO: Add logic for options chain
 
   if (ignore_env) {
     cli_inform(
-      "{.var ignore_env} has been set to {.val TRUE}, ignoring possible environment variables..."
+      "{.var ignore_env} has been set to {.val TRUE}, ignoring possible environment variables...",
+      class = "packageStartupMessage"
     )
     env_institute <- NA
     env_config_path <- NA
@@ -64,13 +73,21 @@ ro_init_config <- function(
   }
   # Check if environment variables are detected, if so overwrite function variables.
   if (!is.na(env_config_path) && env_config_path != "") {
-    cli_inform("Environment variable {.var ROVIS_STYLE_LOCATION} detected.")
-    config_path <- env_custom_path
+    cli_inform(
+      "Environment variable {.var ROVIS_STYLE_LOCATION} detected.",
+      .frequency = if (.from_load) "once" else "always",
+      .frequency_id = "rovis_init_env_path_detected",
+      class = "packageStartupMessage"
+    )
+    config_path <- env_config_path
   }
 
   if (!is.na(env_institute)) {
     cli_inform(
-      "Environment variable {.var ROVIS_STYLE} detected."
+      "Environment variable {.var ROVIS_STYLE} detected.",
+      .frequency = if (.from_load) "once" else "always",
+      .frequency_id = "rovis_init_env_inst_detected",
+      class = "packageStartupMessage"
     )
     institute <- env_institute
   }
@@ -96,9 +113,10 @@ ro_init_config <- function(
 
   if (is.null(local_institute_config)) {
     cli_inform(
-      "{toupper(institute) cannot be found in the list, using DEFAULT instead}"
+      "{toupper(institute) cannot be found in the list, using default (RIVM) instead}",
+      class = "packageStartupMessage"
     )
-    local_institute_config <- whole_config[["DEFAULT"]]
+    local_institute_config <- whole_config[["RIVM"]]
   }
 
   .ro_env$institute_config <- local_institute_config
@@ -106,10 +124,13 @@ ro_init_config <- function(
   .ro_env$palettes <- .ro_env$institute_config$colors$palettes
 
   cli_inform(
-    "Successfully initialized ROvis for institute: {.val {institute}}, from location {.file {config_path}}."
-  )
-  cli_inform(
-    "Want to change institute? See documentation for {.fn ro_init_config}."
+    c(
+      "Successfully initialized ROvis for institute: {.val {institute}}, from location {.file {config_path}}.",
+      "Want to change institute? See documentation for {.fn ro_init_config}."
+    ),
+    .frequency = if (.from_load) "once" else "always",
+    .frequency_id = "rovis_init_completion",
+    class = "packageStartupMessage"
   )
 }
 

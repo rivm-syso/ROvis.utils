@@ -5,14 +5,15 @@
 \title{Initialize and read ROvis huisstijl (brand) color configuration}
 \usage{
 ro_init_config(
-  institute = "Default",
+  institute = "RIVM",
   config_path = "inst/extdata/",
-  ignore_env = FALSE
+  ignore_env = FALSE,
+  .from_load = FALSE
 )
 }
 \arguments{
 \item{institute}{Character string giving the institute name to use.
-Defaults to \code{"Default"}. Overridden by \code{ROVIS_STYLE} if present and
+Defaults to \code{"RIVM"}. Overridden by \code{ROVIS_STYLE} if present and
 \code{ignore_env = FALSE}.}
 
 \item{config_path}{Character string giving the path to the YAML
@@ -21,6 +22,8 @@ Overridden by \code{ROVIS_STYLE_LOCATION} if present and \code{ignore_env = FALS
 
 \item{ignore_env}{Logical, default \code{FALSE}. If \code{TRUE}, environment
 variables are ignored and only the function arguments are used.}
+
+\item{.from_load}{Boolean, internal use only.}
 }
 \value{
 Invisibly returns the institute-specific configuration list
