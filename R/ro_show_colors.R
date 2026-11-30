@@ -126,7 +126,7 @@ get_color_palette <- function(palette_name, custom_colors = NULL) {
       ))
     }
 
-    palette_color <- ro_color_palette(palette_name)
+    palette_color <- ro_get_color_palette(palette_name)
   }
 
   return(palette_color)
