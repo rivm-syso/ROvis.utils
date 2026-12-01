@@ -9,7 +9,7 @@ test_that("ro_show_colors only accepts the right inputs", {
       "custom",
       c("steelblue", "robijnrood", "green", "my_special_yellow")
     ),
-    "`color_name` must be one of, or a (combined) list of, 22 institute- or 657 base R color names or valid hex codes, optionally followed by a `_tintXX` suffix.",
+    "`color_name` must be one of, or a (combined) list of, 22 institute- or 657 base R color names or valid hex codes, optionally followed by a `_tintXX` suffix.", #nolint
     fixed = TRUE
   )
 })

@@ -1,6 +1,6 @@
 #' Show selected theme color palette
 #' @section Dependencies:
-#'  * \link{ro_color_palette}
+#'  * \link{ro_get_color_palette}
 #'
 #' @description
 #' `r ro_group_badge(c('DT', 'echarts4r', 'ggplot2', 'gt', 'plotly'))`
@@ -87,51 +87,50 @@ ro_show_colors <- function(palette_name = "full", custom_colors = NULL) {
 #'
 # TODO: Ask if this function should have its own manpage? The function is internal and used no "ro_" prefix
 # TODO: Also, the catergory names might differ for others, discuss this.
-get_color_palette <- function(palette_name, custom_colors = NULL) {
-  palette_name <- arg_match(
-    palette_name,
-    c(
-      "full",
-      "categorical",
-      "gender_con",
-      "gender_unc",
-      "greys",
-      "custom"
-    ),
-    error_call = caller_env()
-  )
-
-  if (palette_name == "custom") {
-    # Error message when one of custom_colors is not a hex code
-    if (!is_null(custom_colors)) {
-      ro_color_validate(custom_colors)
-    } else {
-      # Error message when palette_name = "custom", but custom_colors is empty
-      cli_abort(c(
-        "If {.var palette_name} is 'custom', {.var custom_colors} should be a
-        character (vector) with hexadecimal code(s), for example '#007bc7' or {.code ro_color('hemelblauw')}."
-      ))
-    }
-
-    if (is_named(custom_colors)) {
-      palette_color <- custom_colors
-    } else {
-      palette_color <- custom_colors
-      names(palette_color) <- seq_along(custom_colors)
-    }
-  } else {
-    if (!is_null(custom_colors)) {
-      cli_abort(c(
-        "Use {.code palette_name = 'custom'} if you would like to show a custom palette."
-      ))
-    }
-
-    palette_color <- ro_get_color_palette(palette_name)
-  }
-
-  return(palette_color)
-}
-
+# get_color_palette <- function(palette_name, custom_colors = NULL) {
+#   palette_name <- arg_match(
+#     palette_name,
+#     c(
+#       "full",
+#       "categorical",
+#       "gender_con",
+#       "gender_unc",
+#       "greys",
+#       "custom"
+#     ),
+#     error_call = caller_env()
+#   )
+#
+#   if (palette_name == "custom") {
+#     # Error message when one of custom_colors is not a hex code
+#     if (!is_null(custom_colors)) {
+#       ro_color_validate(custom_colors)
+#     } else {
+#       # Error message when palette_name = "custom", but custom_colors is empty
+#       cli_abort(c(
+#         "If {.var palette_name} is 'custom', {.var custom_colors} should be a
+#         character (vector) with hexadecimal code(s), for example '#007bc7' or {.code ro_color('hemelblauw')}."
+#       ))
+#     }
+#
+#     if (is_named(custom_colors)) {
+#       palette_color <- custom_colors
+#     } else {
+#       palette_color <- custom_colors
+#       names(palette_color) <- seq_along(custom_colors)
+#     }
+#   } else {
+#     if (!is_null(custom_colors)) {
+#       cli_abort(c(
+#         "Use {.code palette_name = 'custom'} if you would like to show a custom palette."
+#       ))
+#     }
+#
+#     palette_color <- ro_get_color_palette(palette_name)
+#   }
+#
+#   return(palette_color)
+# }
 
 #' Create a data frame from a color palette
 #'
@@ -156,7 +155,7 @@ ro_show_colors_get_df <- function(palette) {
     hex = unname(palette)
   ) |>
     rowid_to_column("number") |>
-    mutate(number = .data$number |> as.character())
+    mutate(number = factor(.data$number, levels = rev(.data$number)))
 
   return(palette_df)
 }
@@ -202,7 +201,7 @@ ro_gg_create_palette <- function(df, palette_name, palette) {
     geom_text(color = "#FFFFFF") +
     labs(title = str_c("Palette: ", palette_name)) +
     # reorder y-axis so color 1 is the top tile instead of bottom one
-    scale_y_discrete(limits = rev) +
+    #scale_y_discrete(limits = rev) +
     scale_fill_manual(values = palette) +
     # remove all graph elements, except for the tiles
     theme(

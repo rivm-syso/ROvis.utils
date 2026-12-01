@@ -4,7 +4,7 @@
 \alias{ro_get_color_palette}
 \title{Return named list with hexcodes for selected palette}
 \usage{
-ro_get_color_palette(palette_name = "categorical", custom_colors = NULL)
+ro_get_color_palette(palette_name = "", custom_colors = NULL)
 }
 \arguments{
 \item{palette_name}{one of:
@@ -36,7 +36,6 @@ ROvis.utils::ro_get_color_palette("categorical")
 }
 \seealso{
 Other ggplot2:
-\code{\link[=get_color_palette]{get_color_palette()}},
 \code{\link[=ro_check_if_font_available]{ro_check_if_font_available()}},
 \code{\link[=ro_color_categorical]{ro_color_categorical()}},
 \code{\link[=ro_color_seq]{ro_color_seq()}},
