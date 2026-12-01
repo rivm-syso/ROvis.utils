@@ -29,7 +29,11 @@
 #'   `"Verdana"` and `"Arial"`, or (if neither is installed) the first font
 #'   found on the system. Aborts for any other unavailable font.
 #' @export
-ro_check_if_font_available <- function(target_font_family, arg = caller_arg(target_font_family), call = caller_env()) {
+ro_check_if_font_available <- function(
+  target_font_family,
+  arg = caller_arg(target_font_family),
+  call = caller_env()
+) {
   installed_fonts <- system_fonts()$family
 
   if (target_font_family %in% installed_fonts) {
@@ -53,7 +57,9 @@ ro_check_if_font_available <- function(target_font_family, arg = caller_arg(targ
   # RO font requested but not installed: try the preferred fall-back fonts,
   # in order, and use the first one that is actually installed.
   fallback_fonts <- c("Verdana", "Arial")
-  available_fallback_fonts <- fallback_fonts[fallback_fonts %in% installed_fonts]
+  available_fallback_fonts <- fallback_fonts[
+    fallback_fonts %in% installed_fonts
+  ]
 
   if (length(available_fallback_fonts) > 0) {
     chosen_font <- available_fallback_fonts[[1]]

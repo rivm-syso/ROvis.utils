@@ -9,7 +9,7 @@ ro_color_seq_named(
   low_col = "robijnrood",
   high_col = "robijnrood_tint15",
   NA_cat_name = "NA",
-  NA_cat_col = "grijs_5"
+  NA_cat_col = "#999999"
 )
 }
 \arguments{
@@ -51,32 +51,25 @@ ro_color_seq_named(
 \seealso{
 Other ggplotly:
 \code{\link[=ro_check_if_font_available]{ro_check_if_font_available()}},
-\code{\link[=ro_color]{ro_color()}},
 \code{\link[=ro_color_categorical]{ro_color_categorical()}},
-\code{\link[=ro_color_palette]{ro_color_palette()}},
 \code{\link[=ro_color_seq]{ro_color_seq()}},
 \code{\link[=ro_get_color_palette]{ro_get_color_palette()}}
 
 Other plotly:
 \code{\link[=ro_check_if_font_available]{ro_check_if_font_available()}},
-\code{\link[=ro_color]{ro_color()}},
 \code{\link[=ro_color_categorical]{ro_color_categorical()}},
-\code{\link[=ro_color_palette]{ro_color_palette()}},
 \code{\link[=ro_color_seq]{ro_color_seq()}},
 \code{\link[=ro_get_color_palette]{ro_get_color_palette()}}
 
 Other echarts4r:
 \code{\link[=ro_check_if_font_available]{ro_check_if_font_available()}},
-\code{\link[=ro_color]{ro_color()}},
 \code{\link[=ro_color_categorical]{ro_color_categorical()}},
 \code{\link[=ro_color_seq]{ro_color_seq()}}
 
 Other ggplot2:
 \code{\link[=get_color_palette]{get_color_palette()}},
 \code{\link[=ro_check_if_font_available]{ro_check_if_font_available()}},
-\code{\link[=ro_color]{ro_color()}},
 \code{\link[=ro_color_categorical]{ro_color_categorical()}},
-\code{\link[=ro_color_palette]{ro_color_palette()}},
 \code{\link[=ro_color_seq]{ro_color_seq()}},
 \code{\link[=ro_color_validate]{ro_color_validate()}},
 \code{\link[=ro_get_color_palette]{ro_get_color_palette()}},

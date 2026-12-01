@@ -1,4 +1,4 @@
-#' Return named list with hexcodes RIVM palette
+#' Return named list with hexcodes for selected palette
 #'
 #' `r ro_group_badge(c('echarts4r', 'ggplot2', 'plotly'))`
 #'
@@ -11,6 +11,7 @@
 #' * "gender_con": gender conventional
 #' * "gender_unc": gender unconventional
 #' * "greys": all 7 grey tints
+#' @param custom_colors default = NULL, only used when custom palette_name is defined. handy for `ro_show_colors()`.
 #' @family ggplot2
 #' @family ggplotly
 #' @family plotly
@@ -18,65 +19,35 @@
 #' @export
 #' @examples
 #' ROvis.utils::ro_get_color_palette("categorical")
-ro_get_color_palette <- function(palette_name) {
-  palette_list <- list(
-    full = c(
-      "lintblauw",
-      "paars",
-      "paars_tint90",
-      "violet",
-      "robijnrood",
-      "roze",
-      "roze_tint110",
-      "rood",
-      "oranje",
-      "donkergeel",
-      "geel",
-      "donkerbruin",
-      "bruin",
-      "donkergroen",
-      "groen",
-      "mosgroen",
-      "mintgroen",
-      "mintgroen_tint110",
-      "donkerblauw",
-      "hemelblauw",
-      "lichtblauw",
-      "lichtblauw_tint110"
-    ),
-    categorical = c(
-      "hemelblauw",
-      "donkergeel",
-      "robijnrood",
-      "paars_tint90",
-      "mintgroen_tint110",
-      "oranje",
-      "groen",
-      "donkerbruin"
-    ),
-    gender_con = c(
-      "hemelblauw",
-      "robijnrood",
-      "paars_tint90"
-    ),
-    gender_unc = c(
-      "paars_tint90",
-      "donkergeel",
-      "mintgroen_tint110"
-    ),
-    greys = c(
-      "grijs_1",
-      "grijs_2",
-      "grijs_3",
-      "grijs_4",
-      "grijs_5",
-      "grijs_6",
-      "grijs_7"
-    )
+ro_get_color_palette <- function(
+  palette_name = "categorical",
+  custom_colors = NULL
+) {
+  palette_list <- .ro_env$palettes
+  check_character(palette_name)
+  check_character(custom_colors, allow_null = TRUE)
+
+  # TODO: Discuss
+  palette_name <- arg_match(
+    palette_name,
+    c(names(palette_list), "custom", "Custom", "CUSTOM"), # would prefer tolower logic, but arg_match() doesnt accept
+    error_call = caller_env()
   )
 
-  palette_name <- arg_match(palette_name, names(palette_list), error_call = caller_env())
+  if (palette_name == "custom") {
+    if (is.null(custom_colors)) {
+      custom_colors <- c("red", "green", "blue")
+    }
 
-  # return named vector with hex color codes
-  set_names(ro_color(palette_list[[palette_name]]), palette_list[[palette_name]])
+    set_names(
+      ro_color(custom_colors),
+      custom_colors
+    )
+  } else {
+    # return named vector with hex color codes
+    set_names(
+      ro_color(palette_list[[palette_name]]),
+      palette_list[[palette_name]]
+    )
+  }
 }
