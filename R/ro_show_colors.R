@@ -1,6 +1,6 @@
 #' Show selected theme color palette
 #' @section Dependencies:
-#'  * \link{ro_color_palette}
+#'  * \link{ro_get_color_palette}
 #'
 #' @description
 #' `r ro_group_badge(c('DT', 'echarts4r', 'ggplot2', 'gt', 'plotly'))`

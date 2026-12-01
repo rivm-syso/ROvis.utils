@@ -39,7 +39,7 @@ Hoover over the palette to view the hex color codes.
 \section{Dependencies}{
 
 \itemize{
-\item \link{ro_color_palette}
+\item \link{ro_get_color_palette}
 }
 }
 
