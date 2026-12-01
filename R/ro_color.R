@@ -27,7 +27,7 @@ ro_color <- function(color_name = "hemelblauw", base_colors = NULL) {
     vapply(
       grDevices::colors(),
       function(x) {
-        rgb <- grDevices::col2rgb(x)
+        rgb <- grDevices::col2rgb(x) #nolint
         tolower(grDevices::rgb(rgb[1], rgb[2], rgb[3], maxColorValue = 255))
       },
       character(1)
@@ -64,18 +64,20 @@ ro_color <- function(color_name = "hemelblauw", base_colors = NULL) {
     all_base_colors <- c(all_base_colors, hex_colors)
   }
 
-  call_loc <- rlang::current_env()
+  call_loc <- current_env()
 
   tryCatch(
     {
       for (color in base_name) {
-        rlang::arg_match(color, names(all_base_colors))
+        arg_match(color, names(all_base_colors))
       }
     },
     error = function(x) {
       cli_abort(
         c(
-          "!" = "{.arg color_name} must be one of, or a (combined) list of, {length(base_colors)} institute- or {length(r_colors)} base R color names or valid hex codes, optionally followed by a `_tintXX` suffix."
+          "!" = "{.arg color_name} must be one of, or a (combined) list of, {length(base_colors)}
+          institute- or {length(r_colors)} base R color names or valid hex codes,
+          optionally followed by a `_tintXX` suffix."
         ),
         call = call_loc
       )
@@ -112,7 +114,7 @@ tint_from_names <- function(palette_names, base_colors) {
 
   unknown <- setdiff(unique(base_names), names(base_colors))
   if (length(unknown) > 0) {
-    cli::cli_abort(c(
+    cli_abort(c(
       "!" = "Unknown colour name(s): {unknown}.",
       "i" = "Run {.run ro_show_colors()} to view available colours."
     ))
@@ -142,7 +144,7 @@ tint_from_names <- function(palette_names, base_colors) {
 #' @return A single hex colour value.
 tint_color <- function(color, tint) {
   if (length(color) != 1 || is.na(color)) {
-    cli::cli_abort("`color` must be a single valid colour value.")
+    cli_abort("`color` must be a single valid colour value.")
   }
 
   if (
@@ -152,7 +154,7 @@ tint_color <- function(color, tint) {
       tint < 0 ||
       tint > 2
   ) {
-    cli::cli_abort("`tint` must be a single number between 0 and 2.")
+    cli_abort("`tint` must be a single number between 0 and 2.")
   }
 
   rgb_in <- grDevices::col2rgb(color)[, 1]
