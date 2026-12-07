@@ -46,7 +46,7 @@
 #' @export
 ro_init_config <- function(
   institute = "RIVM",
-  config_path = "inst/extdata/",
+  config_path = system.file("extdata", package = "ROvis.utils"),
   ignore_env = FALSE,
   .from_load = FALSE
 ) {
@@ -56,9 +56,6 @@ ro_init_config <- function(
     .frequency_id = "rovis_init_welcome",
     class = "packageStartupMessage"
   )
-
-  # TODO: Add extra logic to get and set env, and pick config file / location from there.
-  # TODO: Add logic for options chain
 
   if (ignore_env) {
     cli_inform(
@@ -100,12 +97,19 @@ ro_init_config <- function(
       ))
     },
     error = function(e) {
-      cli_abort(
+      cli_warn(
         c(
-          "!" = "Something went wrong whilst trying to read the config file in location {.val {config_path}}",
-          "x" = "Current error: {e}"
+          "!" = "Something went wrong whilst trying to read {.val {toupper(institute)}}
+                 config file in location {.val {config_path}}",
+          "i" = "Default institute (RIVM) has been loaded instead."
         )
       )
+
+      institute <<- "RIVM"
+      whole_config <<- yaml::read_yaml(file.path(
+        config_path,
+        "RIVM.yaml"
+      ))
     }
   )
 
@@ -113,7 +117,7 @@ ro_init_config <- function(
 
   if (is.null(local_institute_config)) {
     cli_inform(
-      "{toupper(institute) cannot be found in the list, using default (RIVM) instead}",
+      "{toupper(institute)} cannot be found in the list, using default (RIVM) instead",
       class = "packageStartupMessage"
     )
     local_institute_config <- whole_config[["RIVM"]]

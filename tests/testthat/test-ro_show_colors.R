@@ -31,20 +31,19 @@ test_that("ro_show_colors returns correct output", {
   expect_snapshot(
     str(plot_custom_named$x$data)
   )
-})
-# TODO: This test seems to fail, should be looked into further before merging
-# custom unnamed palette
-# plot_custom_unnamed <- ro_show_colors(
-#   "custom",
-#   ro_color_seq(ro_color("hemelblauw_tint15"), ro_color("hemelblauw"), 3)
-# )
-# expect_snapshot(
-#   str(plot_custom_unnamed$x$data)
-# )
 
-# edge case: one color
-# plot_one_color <- ro_show_colors("custom", "#76d2b6")
-# expect_snapshot(
-#   str(plot_one_color$x$data)
-# )
-# })
+  # custom unnamed palette
+  plot_custom_unnamed <- ro_show_colors(
+    "custom",
+    ro_color_seq(ro_color("hemelblauw_tint15"), ro_color("hemelblauw"), 3)
+  )
+  expect_snapshot(
+    str(plot_custom_unnamed$x$data)
+  )
+
+  # edge case: one color
+  plot_one_color <- ro_show_colors("custom", "#76d2b6")
+  expect_snapshot(
+    str(plot_one_color$x$data)
+  )
+})

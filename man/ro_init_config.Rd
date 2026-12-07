@@ -6,7 +6,7 @@
 \usage{
 ro_init_config(
   institute = "RIVM",
-  config_path = "inst/extdata/",
+  config_path = system.file("extdata", package = "ROvis.utils"),
   ignore_env = FALSE,
   .from_load = FALSE
 )
