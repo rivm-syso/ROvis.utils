@@ -4,12 +4,13 @@ test_that("ro_show_colors only accepts the right inputs", {
     "`custom_colors` must be a character vector or `NULL`, not"
   )
 
+  #TODO: change hardcoded number of colors in error message test, due to possible future config changes
   expect_error(
     ro_show_colors(
       "custom",
       c("steelblue", "robijnrood", "green", "my_special_yellow")
     ),
-    "`color_name` must be one of, or a (combined) list of, 22 institute- or 657 base R color names or valid hex codes, optionally followed by a `_tintXX` suffix.", #nolint
+    "`color_name` must be one of, or a (combined) list of, 30 institute- or 657 base R color names or valid hex codes, optionally followed by a `_tintXX` suffix.", #nolint
     fixed = TRUE
   )
 })

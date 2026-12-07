@@ -7,7 +7,7 @@ test_that("ro_get_color_palette only accepts accepts the right inputs", {
 
   expect_error(
     ro_get_color_palette("purple"),
-    '`palette_name` must be one of "full", "categorical", "gender_con", "gender_uncon", "greys", "custom", "Custom", or "CUSTOM", not "purple"' #nolint
+    '`palette_name` must be one of "full", "categorical", "gender_con", "gender_unc", "greys", "custom", "Custom", or "CUSTOM", not "purple"' #nolint
   )
 })
 

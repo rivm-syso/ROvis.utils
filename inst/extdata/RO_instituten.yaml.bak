@@ -7,8 +7,8 @@
 # a local config file instead.
 
 
-# TODO: not sure if palletes should be its own branch or under colors.
-# Rijksoverheid lijkt geen palletten te hebben, alleen dat contrast regels.
+# TODO: not sure if palettes should be its own branch or under colors.
+# Rijksoverheid lijkt geen paletten te hebben, alleen dat contrast regels.
 # Voor nu een temp toegevoegd.
 DEFAULT:
   colors:
@@ -112,7 +112,7 @@ RIVM:
         - hemelblauw
         - robijnrood
         - paars_tint90
-      gender_uncon:
+      gender_unc:
         - paars_tint90
         - donkergeel
         - mintgroen_tint110

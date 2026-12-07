@@ -43,6 +43,7 @@ an actionable error message.
 Other ggplot2:
 \code{\link[=get_color_palette]{get_color_palette()}},
 \code{\link[=ro_color_categorical]{ro_color_categorical()}},
+\code{\link[=ro_color_palette]{ro_color_palette()}},
 \code{\link[=ro_color_seq]{ro_color_seq()}},
 \code{\link[=ro_color_seq_named]{ro_color_seq_named()}},
 \code{\link[=ro_color_validate]{ro_color_validate()}},
@@ -53,12 +54,14 @@ Other ggplot2:
 
 Other ggplotly:
 \code{\link[=ro_color_categorical]{ro_color_categorical()}},
+\code{\link[=ro_color_palette]{ro_color_palette()}},
 \code{\link[=ro_color_seq]{ro_color_seq()}},
 \code{\link[=ro_color_seq_named]{ro_color_seq_named()}},
 \code{\link[=ro_get_color_palette]{ro_get_color_palette()}}
 
 Other plotly:
 \code{\link[=ro_color_categorical]{ro_color_categorical()}},
+\code{\link[=ro_color_palette]{ro_color_palette()}},
 \code{\link[=ro_color_seq]{ro_color_seq()}},
 \code{\link[=ro_color_seq_named]{ro_color_seq_named()}},
 \code{\link[=ro_get_color_palette]{ro_get_color_palette()}}

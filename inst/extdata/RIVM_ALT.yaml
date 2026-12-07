@@ -1,4 +1,4 @@
-# RIVM alternative pallette, this is a dummy config to test swapping institutes
+# RIVM alternative palette, this is a dummy config to test swapping institutes
 RIVM_ALT:
   colors:
     base_colors:
@@ -67,6 +67,10 @@ RIVM_ALT:
       gender_con:
         - darkcyan
         - lightcoral
+        - indigoink_tint70
+      gender_con:
+        - hypermagenta
+        - fuchsiaflame
         - indigoink_tint70
       tints:
       - coffeebean_tint10

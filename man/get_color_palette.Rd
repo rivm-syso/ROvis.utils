@@ -25,7 +25,7 @@ is unnamed, this function names the colors by position (from 1 to \code{length(c
 \examples{
 # Examples with a predefined palette
 (ROvis.utils:::ro_get_color_palette("full"))
-(ROvis.utils:::ro_get_color_palette("gender_uncon"))
+(ROvis.utils:::ro_get_color_palette("gender_unc"))
 
 # Example with a custom palette using hexcodes directly
 (ROvis.utils:::ro_get_color_palette("custom", c("#FF5733", "#33FF57", "#3357FF")))
@@ -39,6 +39,7 @@ ro_color("robijnrood"), 12)))
 Other ggplot2:
 \code{\link[=ro_check_if_font_available]{ro_check_if_font_available()}},
 \code{\link[=ro_color_categorical]{ro_color_categorical()}},
+\code{\link[=ro_color_palette]{ro_color_palette()}},
 \code{\link[=ro_color_seq]{ro_color_seq()}},
 \code{\link[=ro_color_seq_named]{ro_color_seq_named()}},
 \code{\link[=ro_color_validate]{ro_color_validate()}},
