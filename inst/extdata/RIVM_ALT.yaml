@@ -1,0 +1,85 @@
+# RIVM alternative palette, this is a dummy config to test swapping institutes
+RIVM_ALT:
+  colors:
+    base_colors:
+      lavenderblush: "#F6E8EA"
+      lavenderblush_tint90: "#f6eaec"
+      darkcyan: "#008b8b"
+      darkcyan_tint110: "#007d7d"
+      coffeebean: "#22181C"
+      coffeebean_tint180: "#060405"
+      graphite: "#312F2F"
+      graphite_tint110: "#2c2a2a"
+      vividorchid: "#DD24E0"
+      vividorchid_tint90: "#e039e3"
+      fuchsiaflame: "#E00C8E"
+      fuchsiaflame_tint10: "#fbe6f3"
+      lightcoral: "#EC8E8E"
+      lightcoral_tint120: "#bc7171"
+      indigoink: "#411B90"
+      indigoink_tint70: "#7a5fb1"
+      ApricotCream: "#F7C87B"
+      Turquoise: "#12ECCB"
+      seagreen: "#1B8F62"
+      goldenorange: "#F69B09"
+      hypermagenta: "#BA13ED"
+      radioactivegrass: "#0FE00B"
+    greys: # NOTE: Are these even used right now? Do we keep it? Could be standard, so be put hardcoded in ro_colors instead?
+      grijs_1: "#f3f3f3"
+      grijs_2: "#e6e6e6"
+      grijs_3: "#cccccc"
+      grijs_4: "#b4b4b4"
+      grijs_5: "#999999"
+      grijs_6: "#696969"
+      grijs_7: "#535353"
+      grijs_8: "#3c3c3c"
+    palettes:
+      full:
+        - lavenderblush
+        - lavenderblush_tint90
+        - darkcyan
+        - darkcyan_tint110
+        - coffeebean
+        - coffeebean_tint180
+        - graphite
+        - graphite_tint110
+        - vividorchid
+        - vividorchid_tint90
+        - fuchsiaflame
+        - fuchsiaflame_tint10
+        - lightcoral
+        - lightcoral_tint120
+        - indigoink
+        - indigoink_tint70
+        - ApricotCream
+        - Turquoise
+        - seagreen
+        - goldenorange
+        - hypermagenta
+        - radioactivegrass
+      funny:
+        - coffeebean
+        - ApricotCream
+        - seagreen
+        - goldenorange
+        - hypermagenta
+        - radioactivegrass
+      gender_con:
+        - darkcyan
+        - lightcoral
+        - indigoink_tint70
+      gender_unc:
+        - hypermagenta
+        - fuchsiaflame
+        - indigoink_tint70
+      tints:
+      - coffeebean_tint10
+      - coffeebean_tint20
+      - coffeebean_tint30
+      - coffeebean_tint40
+      - coffeebean_tint50
+      - coffeebean_tint60
+      - coffeebean_tint70
+      - coffeebean_tint80
+      - coffeebean_tint90
+      - coffeebean
