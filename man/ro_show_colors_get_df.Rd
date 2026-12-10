@@ -2,49 +2,23 @@
 % Please edit documentation in R/ro_show_colors.R
 \name{ro_show_colors_get_df}
 \alias{ro_show_colors_get_df}
-\title{Return a color palette}
+\title{Create a data frame from a color palette}
 \usage{
 ro_show_colors_get_df(palette)
 }
 \arguments{
 \item{palette}{A named character vector of hex color codes.}
-
-\item{palette_name}{A string specifying the name of the palette. Valid options
-are "full", "categorical", "gender_con", "gender_unc", "greys", and "custom".
-Note, these might differ for other themes.}
-
-\item{custom_colors}{An optional character vector of hexadecimal color codes.
-This parameter is required if \code{palette_name} is "custom".}
 }
 \value{
-A named character vector of hexadecimal color codes representing the selected color palette.
-
 A tibble (data frame) with columns \code{number}, \code{name} and \code{hex}.
 }
 \description{
-This function returns a predefined color palette based on the specified palette name.
-Custom color palettes can also be provided using hexadecimal color codes. If \code{custom_colors}
-is unnamed, this function names the colors by position (from 1 to \code{length(custom_colors)}).
-
 This function takes a color palette and returns a data frame containing the
 color names and their corresponding hex values. If the palette has named colors,
 the data frame will include these names and ensure the correct order.
 If the palette is unnamed, it will generate a sequence of numbers to label the colors.
 }
 \examples{
-# Examples with a predefined palette
-(ROvis.utils:::ro_get_color_palette("full"))
-(ROvis.utils:::ro_get_color_palette("gender_uncon"))
-
-# Example with a custom palette using hexcodes directly
-(ROvis.utils:::ro_get_color_palette("custom", c("#FF5733", "#33FF57", "#3357FF")))
-
-# Example using 'ro_color()'
-(ROvis.utils:::ro_get_color_palette("custom", ro_color_seq(ro_color("robijnrood_tint15"),
-ro_color("robijnrood"), 12)))
-
-Create a data frame from a color palette
-
 ROvis.utils:::ro_show_colors_get_df(c(red = "#FF0000", green = "#00FF00", blue = "#0000FF"))
 ROvis.utils:::ro_show_colors_get_df(c("1" = ro_color("donkerblauw"), "2" = ro_color("robijnrood"),
  "3" = ro_color("mintgroen")))
@@ -53,6 +27,7 @@ ROvis.utils:::ro_show_colors_get_df(c("1" = ro_color("donkerblauw"), "2" = ro_co
 Other ggplot2:
 \code{\link[=ro_check_if_font_available]{ro_check_if_font_available()}},
 \code{\link[=ro_color_categorical]{ro_color_categorical()}},
+\code{\link[=ro_color_palette]{ro_color_palette()}},
 \code{\link[=ro_color_seq]{ro_color_seq()}},
 \code{\link[=ro_color_seq_named]{ro_color_seq_named()}},
 \code{\link[=ro_color_validate]{ro_color_validate()}},

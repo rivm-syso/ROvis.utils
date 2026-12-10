@@ -57,3 +57,35 @@ ro_get_color_palette <- function(
     )
   }
 }
+
+#' ro_color_palette wrapper
+#'
+#' This function is a wrapper for the function ro_get_color_palette
+#' This function will likely be phased out in the future.
+#'
+#' @param palette_name one of:
+#' * "full": all 18 RIVM colors (full color, 100% tint)
+#' * "categorical": best palette for visualizing categories (no variation in tint, good contrast differences)
+#' * "gender_con": gender conventional
+#' * "gender_unc": gender unconventional
+#' * "greys": all 7 grey tints
+#' @param custom_colors default = NULL, only used when custom palette_name is defined. handy for `ro_show_colors()`.
+#' @family ggplot2
+#' @family ggplotly
+#' @family plotly
+#' @return named vector with hex color codes @param palette_name
+#'
+#' @returns named vector with hex color codes
+#' @export
+#'
+#' @examples
+#' ROvis.utils::ro_color_palette("categorical")
+ro_color_palette <- function(
+  palette_name = "categorical",
+  custom_colors = NULL
+) {
+  ro_get_color_palette(
+    palette_name = palette_name,
+    custom_colors = custom_colors
+  )
+}

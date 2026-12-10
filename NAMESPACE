@@ -3,6 +3,7 @@
 export(ro_check_if_font_available)
 export(ro_color)
 export(ro_color_categorical)
+export(ro_color_palette)
 export(ro_color_seq)
 export(ro_color_seq_named)
 export(ro_get_color_palette)
@@ -13,7 +14,8 @@ export(ro_show_colors)
 import(rlang)
 importFrom(cli,
   cli_abort,
-  cli_inform
+  cli_inform,
+  cli_warn
 )
 importFrom(dplyr,
   filter,

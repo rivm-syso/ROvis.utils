@@ -75,9 +75,9 @@ ro_color <- function(color_name = "hemelblauw", base_colors = NULL) {
     error = function(x) {
       cli_abort(
         c(
-          "!" = "{.arg color_name} must be one of, or a (combined) list of, {length(base_colors)}
-          institute- or {length(r_colors)} base R color names or valid hex codes,
-          optionally followed by a `_tintXX` suffix."
+          "!" = "{.arg color_name} must be one of, or a (combined) list of,
+          {length(base_colors)} institute- or {length(r_colors)} base R color
+          names or valid hex codes, optionally followed by a `_tintXX` suffix."
         ),
         call = call_loc
       )
