@@ -68,7 +68,7 @@ RIVM_ALT:
         - darkcyan
         - lightcoral
         - indigoink_tint70
-      gender_con:
+      gender_unc:
         - hypermagenta
         - fuchsiaflame
         - indigoink_tint70
