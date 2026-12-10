@@ -1,0 +1,65 @@
+# This repository adheres to the publiccode.yml standard by including this
+# metadata file that makes public software easily discoverable.
+# More info at https://github.com/publiccodeyml/publiccode.yml
+
+publiccodeYmlVersion: "0.5"
+
+name: ROvis.utils
+applicationSuite: ROvis
+url: "https://github.com/rivm-syso/ROvis.utils"
+landingURL: "https://rivm-syso.github.io/ROvis.utils/"
+softwareVersion: "0.1.0"
+
+logo: "man/figures/logo.png"
+
+softwareType: library
+platforms:
+  - R
+
+categories:
+  - it-development
+  - data-visualization
+
+developmentStatus: stable
+
+description:
+  en:
+    shortDescription: >-
+      Shared colour palettes, fonts and utilities for the ROvis family.
+    longDescription: >
+      ROvis.utils provides the shared building blocks used across the
+      ROvis family of R packages: official Rijksoverheid (Dutch national
+      government) colour palettes, palette validation helpers and
+      font-availability checks. By centralising these utilities, it keeps
+      theming consistent across 'ggplot2', 'plotly', 'echarts4r', 'gt'/'DT'
+      and 'shiny' based visualisations that follow Rijksoverheid design
+      guidelines.
+    features:
+      - Official Rijksoverheid (RIVM) colour palettes
+      - Categorical and sequential colour scales
+      - Colour palette validation helpers
+      - Font availability checks for Rijkshuisstijl fonts
+
+legal:
+  license: EUPL-1.2
+  mainCopyrightOwner: Rijksinstituut voor Volksgezondheid en Milieu (RIVM)
+
+organisation:
+  name: Rijksinstituut voor Volksgezondheid en Milieu (RIVM)
+  uri: "https://www.rivm.nl"
+
+intendedAudience:
+  countries:
+    - NL
+
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - en
+
+maintenance:
+  type: internal
+  contacts:
+    - name: ROvis team
+      email: spin@rivm.nl
+      affiliation: Rijksinstituut voor Volksgezondheid en Milieu (RIVM)
