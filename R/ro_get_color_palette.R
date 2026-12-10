@@ -20,14 +20,20 @@
 #' @examples
 #' ROvis.utils::ro_get_color_palette("categorical")
 ro_get_color_palette <- function(
-  palette_name = "categorical",
+  palette_name = "",
   custom_colors = NULL
 ) {
   palette_list <- .ro_env$palettes
-  check_character(palette_name)
+  check_string(palette_name)
   check_character(custom_colors, allow_null = TRUE)
 
-  # TODO: Discuss
+  if (palette_name == "") {
+    cli_abort(c(
+      "No color palette has been provided, please select palette.",
+      "Currently available palettes: {.val {names(palette_list)}}"
+    ))
+  }
+
   palette_name <- arg_match(
     palette_name,
     c(names(palette_list), "custom", "Custom", "CUSTOM"), # would prefer tolower logic, but arg_match() doesnt accept
