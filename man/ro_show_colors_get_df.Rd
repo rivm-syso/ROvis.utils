@@ -34,7 +34,7 @@ If the palette is unnamed, it will generate a sequence of numbers to label the c
 \examples{
 # Examples with a predefined palette
 (ROvis.utils:::ro_get_color_palette("full"))
-(ROvis.utils:::ro_get_color_palette("gender_uncon"))
+(ROvis.utils:::ro_get_color_palette("gender_unc"))
 
 # Example with a custom palette using hexcodes directly
 (ROvis.utils:::ro_get_color_palette("custom", c("#FF5733", "#33FF57", "#3357FF")))
