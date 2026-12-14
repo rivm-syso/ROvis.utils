@@ -50,7 +50,6 @@ system. Aborts for any other unavailable font.
 
 Other ggplot2:
 [`get_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/get_color_palette.md),
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_categorical()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_categorical.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),
 [`ro_color_seq()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq.md),
@@ -62,7 +61,6 @@ Other ggplot2:
 [`ro_show_colors_get_df()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_show_colors_get_df.md)
 
 Other ggplotly:
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_categorical()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_categorical.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),
 [`ro_color_seq()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq.md),
@@ -70,7 +68,6 @@ Other ggplotly:
 [`ro_get_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_get_color_palette.md)
 
 Other plotly:
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_categorical()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_categorical.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),
 [`ro_color_seq()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq.md),
@@ -78,7 +75,6 @@ Other plotly:
 [`ro_get_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_get_color_palette.md)
 
 Other echarts4r:
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_categorical()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_categorical.md),
 [`ro_color_seq()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq.md),
 [`ro_color_seq_named()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq_named.md)

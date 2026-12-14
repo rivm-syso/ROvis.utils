@@ -1,10 +1,10 @@
-# Show RIVM color palette
+# Show selected theme color palette
 
 ![\[DT\]](figures/group-DT.svg)![\[echarts4r\]](figures/group-echarts4r.svg)![\[ggplot2\]](figures/group-ggplot2.svg)![\[gt\]](figures/group-gt.svg)![\[plotly\]](figures/group-plotly.svg)  
   
-Plots the full RIVM color palette, a specified RIVM color palette, or a
-custom color palette. Hoover over the palette to view the hex color
-codes.
+Plots the full selected theme color palette, a specified RIVM color
+palette, or a custom color palette. Hoover over the palette to view the
+hex color codes.
 
 ## Usage
 
@@ -18,7 +18,7 @@ ro_show_colors(palette_name = "full", custom_colors = NULL)
 
   Character. Default="full". Can be one of:
 
-  - The name of an RIVM palette. Available palettes are:
+  - The name of a palette. Available palettes for RIVM theme are:
 
     - `full`: all 18 RIVM colors (full color, 100% tint)
 
@@ -51,14 +51,13 @@ Color palette in the Viewer pane.
 
 ## Dependencies
 
-- [ro_color_palette](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md)
+- [ro_get_color_palette](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_get_color_palette.md)
 
 ## See also
 
 Other ggplot2:
 [`get_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/get_color_palette.md),
 [`ro_check_if_font_available()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_check_if_font_available.md),
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_categorical()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_categorical.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),
 [`ro_color_seq()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq.md),

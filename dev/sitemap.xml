@@ -19,9 +19,13 @@
 <url><loc>https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq_named.html</loc></url>
 <url><loc>https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_validate.html</loc></url>
 <url><loc>https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_get_color_palette.html</loc></url>
+<url><loc>https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_get_config_env.html</loc></url>
 <url><loc>https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_gg_create_palette.html</loc></url>
 <url><loc>https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_group_badge.html</loc></url>
+<url><loc>https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_init_config.html</loc></url>
 <url><loc>https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_show_colors.html</loc></url>
 <url><loc>https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_show_colors_get_df.html</loc></url>
+<url><loc>https://rivm-syso.github.io/ROvis.utils/dev/reference/tint_color.html</loc></url>
+<url><loc>https://rivm-syso.github.io/ROvis.utils/dev/reference/tint_from_names.html</loc></url>
 </urlset>
 

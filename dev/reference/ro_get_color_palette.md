@@ -1,4 +1,4 @@
-# Return named list with hexcodes RIVM palette
+# Return named list with hexcodes for selected palette
 
 ![\[echarts4r\]](figures/group-echarts4r.svg)![\[ggplot2\]](figures/group-ggplot2.svg)![\[plotly\]](figures/group-plotly.svg)  
   
@@ -6,7 +6,7 @@
 ## Usage
 
 ``` r
-ro_get_color_palette(palette_name)
+ro_get_color_palette(palette_name = "categorical", custom_colors = NULL)
 ```
 
 ## Arguments
@@ -26,6 +26,12 @@ ro_get_color_palette(palette_name)
 
   - "greys": all 7 grey tints
 
+- custom_colors:
+
+  default = NULL, only used when custom palette_name is defined. handy
+  for
+  [`ro_show_colors()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_show_colors.md).
+
 ## Value
 
 named vector with hex color codes
@@ -39,7 +45,6 @@ named vector with hex color codes
 Other ggplot2:
 [`get_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/get_color_palette.md),
 [`ro_check_if_font_available()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_check_if_font_available.md),
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_categorical()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_categorical.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),
 [`ro_color_seq()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq.md),
@@ -51,7 +56,6 @@ Other ggplot2:
 
 Other ggplotly:
 [`ro_check_if_font_available()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_check_if_font_available.md),
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_categorical()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_categorical.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),
 [`ro_color_seq()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq.md),
@@ -59,7 +63,6 @@ Other ggplotly:
 
 Other plotly:
 [`ro_check_if_font_available()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_check_if_font_available.md),
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_categorical()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_categorical.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),
 [`ro_color_seq()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq.md),
@@ -70,7 +73,7 @@ Other plotly:
 ``` r
 ROvis.utils::ro_get_color_palette("categorical")
 #>        hemelblauw        donkergeel        robijnrood      paars_tint90 
-#>         "#007bc7"         "#ffb612"         "#ca005d"         "#552c6f" 
+#>         "#007bc7"         "#ffb612"         "#ca005d"         "#542b6f" 
 #> mintgroen_tint110            oranje             groen       donkerbruin 
-#>         "#6abda4"         "#e17000"         "#39870c"         "#673327" 
+#>         "#6abca3"         "#e17000"         "#39870c"         "#673327" 
 ```

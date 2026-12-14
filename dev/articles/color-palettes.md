@@ -19,6 +19,7 @@ library(tidyr)
 library(lubridate)
 library(ggplot2)
 library(ROvis.utils) # nolint: missing_package_linter
+ro_init_config(institute = "RIVM", config_path = "../inst/extdata/", ignore_env = TRUE) # Not needed but for clarity
 ```
 
 Second, we generate simulated data that mimics the structure of COVID-19
@@ -75,6 +76,15 @@ dat_test_cov |>
     4 2022-01-01         Noord- en Oost-Gelderland             263
     5 2022-01-01         Gelderland-Midden                     279
 
+## Color palette
+
+### Visual color palette
+
+``` r
+
+ro_show_colors(palette_name = "full")
+```
+
 ## Coloring ordinal data
 
 ### Create a color sequence
@@ -88,7 +98,7 @@ a sequence from light to dark ‘hemelblauw’:
 ro_color_seq(ro_color("hemelblauw_tint15"), ro_color("hemelblauw"), 5)
 ```
 
-    [1] "#D9EBF7" "#B2CEEB" "#89B1DF" "#5B95D3" "#007BC7"
+    [1] "#D8EBF6" "#B1CEEB" "#89B1DF" "#5B95D3" "#007BC7"
 
 We can visually inspect our sequence with `show_colors`:
 

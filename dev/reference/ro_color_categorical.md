@@ -24,7 +24,6 @@ palette.
 
 Other ggplotly:
 [`ro_check_if_font_available()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_check_if_font_available.md),
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),
 [`ro_color_seq()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq.md),
 [`ro_color_seq_named()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq_named.md),
@@ -32,7 +31,6 @@ Other ggplotly:
 
 Other plotly:
 [`ro_check_if_font_available()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_check_if_font_available.md),
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),
 [`ro_color_seq()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq.md),
 [`ro_color_seq_named()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq_named.md),
@@ -40,14 +38,12 @@ Other plotly:
 
 Other echarts4r:
 [`ro_check_if_font_available()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_check_if_font_available.md),
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_seq()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq.md),
 [`ro_color_seq_named()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq_named.md)
 
 Other ggplot2:
 [`get_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/get_color_palette.md),
 [`ro_check_if_font_available()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_check_if_font_available.md),
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),
 [`ro_color_seq()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq.md),
 [`ro_color_seq_named()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq_named.md),
@@ -61,6 +57,6 @@ Other ggplot2:
 
 ``` r
 ro_color_categorical()
-#> [1] "#007bc7" "#ffb612" "#ca005d" "#552c6f" "#6abda4" "#e17000" "#39870c"
+#> [1] "#007bc7" "#ffb612" "#ca005d" "#542b6f" "#6abca3" "#e17000" "#39870c"
 #> [8] "#673327"
 ```

@@ -44,7 +44,6 @@ sequence of hex color codes sorted from the 'low' to the 'high' color.
 
 Other ggplotly:
 [`ro_check_if_font_available()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_check_if_font_available.md),
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_categorical()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_categorical.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),
 [`ro_color_seq_named()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq_named.md),
@@ -52,7 +51,6 @@ Other ggplotly:
 
 Other plotly:
 [`ro_check_if_font_available()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_check_if_font_available.md),
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_categorical()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_categorical.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),
 [`ro_color_seq_named()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq_named.md),
@@ -60,14 +58,12 @@ Other plotly:
 
 Other echarts4r:
 [`ro_check_if_font_available()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_check_if_font_available.md),
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_categorical()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_categorical.md),
 [`ro_color_seq_named()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq_named.md)
 
 Other ggplot2:
 [`get_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/get_color_palette.md),
 [`ro_check_if_font_available()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_check_if_font_available.md),
-[`ro_color()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color.md),
 [`ro_color_categorical()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_categorical.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),
 [`ro_color_seq_named()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_seq_named.md),
@@ -83,7 +79,7 @@ Other ggplot2:
 ro_color_seq("#F7D9E7", "#CA005D", 5)
 #> [1] "#F7D9E7" "#F1AFC2" "#E7839F" "#DA547D" "#CA005D"
 ro_color_seq(ro_color("robijnrood_tint15"), ro_color("robijnrood"), 7)
-#> [1] "#F7D9E7" "#F3BDCE" "#EEA0B6" "#E7839F" "#DF6588" "#D54272" "#CA005D"
+#> [1] "#F7D8E6" "#F3BCCE" "#EEA0B6" "#E7839E" "#DF6488" "#D54172" "#CA005D"
 ro_color_seq(ro_color("hemelblauw_tint30"), ro_color("hemelblauw"), 4)
 #> [1] "#B2D7EE" "#89B7E1" "#5B98D4" "#007BC7"
 ro_color_seq(ro_color("hemelblauw"), ro_color("robijnrood"), 8)
