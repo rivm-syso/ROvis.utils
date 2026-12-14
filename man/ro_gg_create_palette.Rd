@@ -22,7 +22,7 @@ Create a tile plot of a palette with ggplot
 \examples{
 \dontrun{
 palette_name <- "categorical"
-palette <- ROvis.utils:::get_color_palette(palette_name)
+palette <- ROvis.utils:::ro_get_color_palette(palette_name)
 df <- ROvis.utils:::ro_show_colors_get_df(palette)
 ROvis.utils:::ro_gg_create_palette(df, palette_name, palette)
 }
