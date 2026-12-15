@@ -6,7 +6,7 @@
 ## Usage
 
 ``` r
-ro_get_color_palette(palette_name = "categorical", custom_colors = NULL)
+ro_get_color_palette(palette_name = "", custom_colors = NULL)
 ```
 
 ## Arguments
@@ -43,7 +43,6 @@ named vector with hex color codes
 ## See also
 
 Other ggplot2:
-[`get_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/get_color_palette.md),
 [`ro_check_if_font_available()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_check_if_font_available.md),
 [`ro_color_categorical()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_categorical.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),

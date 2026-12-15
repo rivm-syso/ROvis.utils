@@ -29,7 +29,6 @@ ggplot object
 ## See also
 
 Other ggplot2:
-[`get_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/get_color_palette.md),
 [`ro_check_if_font_available()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_check_if_font_available.md),
 [`ro_color_categorical()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_categorical.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),
@@ -45,7 +44,7 @@ Other ggplot2:
 ``` r
 if (FALSE) { # \dontrun{
 palette_name <- "categorical"
-palette <- ROvis.utils:::get_color_palette(palette_name)
+palette <- ROvis.utils:::ro_get_color_palette(palette_name)
 df <- ROvis.utils:::ro_show_colors_get_df(palette)
 ROvis.utils:::ro_gg_create_palette(df, palette_name, palette)
 } # }

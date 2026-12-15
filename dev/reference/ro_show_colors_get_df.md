@@ -25,7 +25,6 @@ A tibble (data frame) with columns `number`, `name` and `hex`.
 ## See also
 
 Other ggplot2:
-[`get_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/get_color_palette.md),
 [`ro_check_if_font_available()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_check_if_font_available.md),
 [`ro_color_categorical()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_categorical.md),
 [`ro_color_palette()`](https://rivm-syso.github.io/ROvis.utils/dev/reference/ro_color_palette.md),
@@ -42,7 +41,7 @@ Other ggplot2:
 ROvis.utils:::ro_show_colors_get_df(c(red = "#FF0000", green = "#00FF00", blue = "#0000FF"))
 #> # A tibble: 3 × 3
 #>   number name  hex    
-#>   <chr>  <chr> <chr>  
+#>   <fct>  <chr> <chr>  
 #> 1 1      red   #FF0000
 #> 2 2      green #00FF00
 #> 3 3      blue  #0000FF
@@ -50,7 +49,7 @@ ROvis.utils:::ro_show_colors_get_df(c("1" = ro_color("donkerblauw"), "2" = ro_co
  "3" = ro_color("mintgroen")))
 #> # A tibble: 3 × 3
 #>   number name  hex    
-#>   <chr>  <chr> <chr>  
+#>   <fct>  <chr> <chr>  
 #> 1 1      1     #01689b
 #> 2 2      2     #ca005d
 #> 3 3      3     #76d2b6
