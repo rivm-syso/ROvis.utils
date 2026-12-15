@@ -41,7 +41,6 @@ an actionable error message.
 }
 \seealso{
 Other ggplot2:
-\code{\link[=get_color_palette]{get_color_palette()}},
 \code{\link[=ro_color_categorical]{ro_color_categorical()}},
 \code{\link[=ro_color_palette]{ro_color_palette()}},
 \code{\link[=ro_color_seq]{ro_color_seq()}},
