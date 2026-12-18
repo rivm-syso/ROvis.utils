@@ -36,7 +36,7 @@ ro_get_color_palette <- function(
 
   palette_name <- arg_match(
     palette_name,
-    c(names(palette_list), "custom", "Custom", "CUSTOM"), # would prefer tolower logic, but arg_match() doesnt accept
+    c(names(palette_list), "custom"), # would prefer tolower logic, but arg_match() doesnt accept
     error_call = caller_env()
   )
 
