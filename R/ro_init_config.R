@@ -92,7 +92,7 @@ ro_init_config <- function(
   }
 
   file_location <- file.path(Sys.getenv("ROVIS_STYLE_LOCATION", unset = NA), paste0(Sys.getenv("ROVIS_STYLE", unset = NA), ".yaml"))
-  if (!file_test("-f", file_location) && !is.na(Sys.getenv("ROVIS_STYLE_LOCATION", unset = NA))) {
+  if (!utils::file_test("-f", file_location) && !is.na(Sys.getenv("ROVIS_STYLE_LOCATION", unset = NA))) {
     cli_inform(
       "ROVIS_STYLE_LOCATION and ROVIS_STYLE ({file_location}) do not make an existing file.
       Make sure that ROVIS_STYLE_LOCATION is a folder, and ROVIS_STYLE is the filename without.yaml",
