@@ -58,6 +58,7 @@ ro_init_config <- function(
     class = "packageStartupMessage"
   )
 
+
   if (ignore_env) {
     cli_inform(
       "{.var ignore_env} has been set to {.val TRUE}, ignoring possible environment variables...",
@@ -88,6 +89,17 @@ ro_init_config <- function(
       class = "packageStartupMessage"
     )
     institute <- env_institute
+  }
+
+  file_location <- file.path(Sys.getenv("ROVIS_STYLE_LOCATION", unset = NA), paste0(Sys.getenv("ROVIS_STYLE", unset = NA), ".yaml"))
+  if (!file_test("-f", file_location) && !is.na(Sys.getenv("ROVIS_STYLE_LOCATION", unset = NA))) {
+    cli_inform(
+      "ROVIS_STYLE_LOCATION and ROVIS_STYLE ({file_location}) do not make an existing file.
+      Make sure that ROVIS_STYLE_LOCATION is a folder, and ROVIS_STYLE is the filename without.yaml",
+      class = "packageStartupMessage"
+    )
+    env_institute <- NA
+    env_config_path <- NA
   }
 
   tryCatch(
