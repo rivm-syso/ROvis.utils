@@ -1,22 +1,23 @@
-#' Initialize and read ROvis huisstijl (brand) color configuration
+#' Initialize and read ROvis style (brand) color configuration
 #'
 #' Initializes the ROvis configuration by reading a YAML file containing
-#' institute-specific huisstijl colors. The institute and config file
+#' institute-specific style colors. The institute and config file
 #' location can be overwritten via environment variables, unless
 #' `ignore_env = TRUE`.
 #'
 #' Environment variables used:
 #' \itemize{
-#'   \item `ROVIS_STYLE` — institute name (e.g. `"Default"`, `"RIVM"`, ...)
-#'   \item `ROVIS_STYLE_LOCATION` — path to the YAML config file
+#'   \item `ROVIS_STYLE` — Style name (e.g. `"RIVM"`, `"RIVM_ALT"`, ...)
+#'   \item `ROVIS_STYLE_LOCATION` — path to the YAML config file (only folder)
 #' }
 #'
 #' @param institute Character string giving the institute name to use.
 #'   Defaults to `"RIVM"`. Overridden by `ROVIS_STYLE` if present and
 #'   `ignore_env = FALSE`.
 #' @param config_path Character string giving the path to the YAML
-#'   configuration file. Defaults to `"inst/extdata/RO_instituten.yaml"`.
+#'   configuration file. Defaults to `"inst/extdata/RIVM.yaml"`.
 #'   Overridden by `ROVIS_STYLE_LOCATION` if present and `ignore_env = FALSE`.
+#'   `ROVIS_STYLE_LOCATION` and `config_path` should be a folder.
 #' @param ignore_env Logical, default `FALSE`. If `TRUE`, environment
 #'   variables are ignored and only the function arguments are used.
 #'
@@ -99,7 +100,7 @@ ro_init_config <- function(
     error = function(e) {
       cli_warn(
         c(
-          "!" = "Something went wrong whilst trying to read {.val {toupper(institute)}}
+          "!" = "Something went wrong whilst trying to read {.val {institute}}
                  config file in location {.val {config_path}}",
           "i" = "Default institute (RIVM) has been loaded instead."
         )
