@@ -2,7 +2,7 @@
 % Please edit documentation in R/ro_init_config.R
 \name{ro_init_config}
 \alias{ro_init_config}
-\title{Initialize and read ROvis huisstijl (brand) color configuration}
+\title{Initialize and read ROvis style (brand) color configuration}
 \usage{
 ro_init_config(
   institute = "RIVM",
@@ -17,8 +17,9 @@ Defaults to \code{"RIVM"}. Overridden by \code{ROVIS_STYLE} if present and
 \code{ignore_env = FALSE}.}
 
 \item{config_path}{Character string giving the path to the YAML
-configuration file. Defaults to \code{"inst/extdata/RO_instituten.yaml"}.
-Overridden by \code{ROVIS_STYLE_LOCATION} if present and \code{ignore_env = FALSE}.}
+configuration file. Defaults to \code{"inst/extdata/RIVM.yaml"}.
+Overridden by \code{ROVIS_STYLE_LOCATION} if present and \code{ignore_env = FALSE}.
+\code{ROVIS_STYLE_LOCATION} and \code{config_path} should be a folder.}
 
 \item{ignore_env}{Logical, default \code{FALSE}. If \code{TRUE}, environment
 variables are ignored and only the function arguments are used.}
@@ -37,15 +38,15 @@ environment \code{.ro_env} as:
 }
 \description{
 Initializes the ROvis configuration by reading a YAML file containing
-institute-specific huisstijl colors. The institute and config file
+institute-specific style colors. The institute and config file
 location can be overwritten via environment variables, unless
 \code{ignore_env = TRUE}.
 }
 \details{
 Environment variables used:
 \itemize{
-\item \code{ROVIS_STYLE} — institute name (e.g. \code{"Default"}, \code{"RIVM"}, ...)
-\item \code{ROVIS_STYLE_LOCATION} — path to the YAML config file
+\item \code{ROVIS_STYLE} — Style name (e.g. \code{"RIVM"}, \code{"RIVM_ALT"}, ...)
+\item \code{ROVIS_STYLE_LOCATION} — path to the YAML config file (only folder)
 }
 }
 \examples{

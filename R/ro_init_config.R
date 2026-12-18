@@ -1,22 +1,23 @@
-#' Initialize and read ROvis huisstijl (brand) color configuration
+#' Initialize and read ROvis style (brand) color configuration
 #'
 #' Initializes the ROvis configuration by reading a YAML file containing
-#' institute-specific huisstijl colors. The institute and config file
+#' institute-specific style colors. The institute and config file
 #' location can be overwritten via environment variables, unless
 #' `ignore_env = TRUE`.
 #'
 #' Environment variables used:
 #' \itemize{
-#'   \item `ROVIS_STYLE` — institute name (e.g. `"Default"`, `"RIVM"`, ...)
-#'   \item `ROVIS_STYLE_LOCATION` — path to the YAML config file
+#'   \item `ROVIS_STYLE` — Style name (e.g. `"RIVM"`, `"RIVM_ALT"`, ...)
+#'   \item `ROVIS_STYLE_LOCATION` — path to the YAML config file (only folder)
 #' }
 #'
 #' @param institute Character string giving the institute name to use.
 #'   Defaults to `"RIVM"`. Overridden by `ROVIS_STYLE` if present and
 #'   `ignore_env = FALSE`.
 #' @param config_path Character string giving the path to the YAML
-#'   configuration file. Defaults to `"inst/extdata/RO_instituten.yaml"`.
+#'   configuration file. Defaults to `"inst/extdata/RIVM.yaml"`.
 #'   Overridden by `ROVIS_STYLE_LOCATION` if present and `ignore_env = FALSE`.
+#'   `ROVIS_STYLE_LOCATION` and `config_path` should be a folder.
 #' @param ignore_env Logical, default `FALSE`. If `TRUE`, environment
 #'   variables are ignored and only the function arguments are used.
 #'
@@ -89,6 +90,20 @@ ro_init_config <- function(
     institute <- env_institute
   }
 
+  file_location <- file.path(
+    Sys.getenv("ROVIS_STYLE_LOCATION", unset = NA),
+    paste0(Sys.getenv("ROVIS_STYLE", unset = NA), ".yaml")
+  )
+  if (!utils::file_test("-f", file_location) && !is.na(Sys.getenv("ROVIS_STYLE_LOCATION", unset = NA))) {
+    cli_inform(
+      "ROVIS_STYLE_LOCATION and ROVIS_STYLE ({file_location}) do not make an existing file.
+      Make sure that ROVIS_STYLE_LOCATION is a folder, and ROVIS_STYLE is the filename without.yaml",
+      class = "packageStartupMessage"
+    )
+    env_institute <- NA
+    env_config_path <- NA
+  }
+
   tryCatch(
     {
       whole_config <- yaml::read_yaml(file.path(
@@ -99,17 +114,16 @@ ro_init_config <- function(
     error = function(e) {
       cli_warn(
         c(
-          "!" = "Something went wrong whilst trying to read {.val {toupper(institute)}}
+          "!" = "Something went wrong whilst trying to read {.val {institute}}
                  config file in location {.val {config_path}}",
           "i" = "Default institute (RIVM) has been loaded instead."
         )
       )
 
       institute <<- "RIVM"
-      whole_config <<- yaml::read_yaml(file.path(
-        config_path,
-        "RIVM.yaml"
-      ))
+      whole_config <<- yaml::read_yaml(
+        file.path(system.file("extdata", package = "ROvis.utils"), "RIVM.yaml")
+      )
     }
   )
 
