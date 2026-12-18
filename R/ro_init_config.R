@@ -106,10 +106,9 @@ ro_init_config <- function(
       )
 
       institute <<- "RIVM"
-      whole_config <<- yaml::read_yaml(file.path(
-        config_path,
-        "RIVM.yaml"
-      ))
+      whole_config <<- yaml::read_yaml(
+        file.path(system.file("extdata", package = "ROvis.utils"), "RIVM.yaml")
+      )
     }
   )
 
