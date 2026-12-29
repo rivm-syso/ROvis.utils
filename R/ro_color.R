@@ -6,6 +6,8 @@
 #' which is useful for testing. Also accepts valid R color names (e.g. `"red"`,
 #' `"steelblue"`) and hex codes (e.g. "#FF0000"), optionally with a `_tintXX`
 #' suffix, e.g. `"red_tint50"`
+#' When a tint_color is provided, the function first searches in the config,
+#' if no tint_color is provided, it's calculated instead.
 #'
 #' @param color_name Character vector of color names.
 #' @param base_colors Optional named character vector of base colors. If `NULL`,
