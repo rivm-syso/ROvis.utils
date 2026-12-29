@@ -22,4 +22,6 @@ configuration. You can optionally supply \code{base_colors} to override them,
 which is useful for testing. Also accepts valid R color names (e.g. \code{"red"},
 \code{"steelblue"}) and hex codes (e.g. "#FF0000"), optionally with a \verb{_tintXX}
 suffix, e.g. \code{"red_tint50"}
+When a tint_color is provided, the function first searches in the config,
+if no tint_color is provided, it's calculated instead.
 }

@@ -6,6 +6,8 @@
 #' which is useful for testing. Also accepts valid R color names (e.g. `"red"`,
 #' `"steelblue"`) and hex codes (e.g. "#FF0000"), optionally with a `_tintXX`
 #' suffix, e.g. `"red_tint50"`
+#' When a tint_color is provided, the function first searches in the config,
+#' if no tint_color is provided, it's calculated instead.
 #'
 #' @param color_name Character vector of color names.
 #' @param base_colors Optional named character vector of base colors. If `NULL`,
@@ -97,7 +99,11 @@ ro_color <- function(color_name = "hemelblauw", base_colors = NULL) {
 #' @return A named character vector of hex colors.
 tint_from_names <- function(palette_names, base_colors) {
   pattern <- "^(.+)_tint([0-9]+)$"
-  is_tint <- grepl(pattern, palette_names)
+
+  # A name defined in base_colors (e.g. "paars_tint90") is used as is.
+  # Only undefined _tintXX names are calculated.
+  is_tint <- grepl(pattern, palette_names) &
+    !(palette_names %in% names(base_colors))
 
   base_names <- ifelse(
     is_tint,

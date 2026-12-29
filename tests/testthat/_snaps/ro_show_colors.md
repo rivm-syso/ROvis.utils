@@ -26,7 +26,7 @@
        $ :List of 15
         ..$ x          : num [1:5] 0.5 0.5 1.5 1.5 0.5
         ..$ y          : num [1:5] 0.5 1.5 1.5 0.5 0.5
-        ..$ text       : chr "<b> Color number 3: paars_tint90 (#542b6f)</b>"
+        ..$ text       : chr "<b> Color number 3: paars_tint90 (#552c6f)</b>"
         ..$ type       : chr "scatter"
         ..$ mode       : chr "lines"
         ..$ line       :List of 3
@@ -34,7 +34,7 @@
         .. ..$ color: chr "transparent"
         .. ..$ dash : chr "solid"
         ..$ fill       : chr "toself"
-        ..$ fillcolor  : chr "rgba(84,43,111,1)"
+        ..$ fillcolor  : chr "rgba(85,44,111,1)"
         ..$ hoveron    : chr "fills"
         ..$ name       : chr "paars_tint90"
         ..$ legendgroup: chr "paars_tint90"
@@ -82,7 +82,7 @@
         ..$ x          : num 1
         ..$ y          : 'mapped_discrete' num 1
         ..$ text       : chr "paars_tint90"
-        ..$ hovertext  : chr "<b> Color number 3: paars_tint90 (#542b6f)</b>"
+        ..$ hovertext  : chr "<b> Color number 3: paars_tint90 (#552c6f)</b>"
         ..$ textfont   :List of 2
         .. ..$ size : num 14.6
         .. ..$ color: chr "rgba(255,255,255,1)"
