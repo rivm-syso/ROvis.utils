@@ -1,0 +1,31 @@
+---
+title: "Working with Color Palettes"
+format: html
+vignette: >
+  %\VignetteIndexEntry{Color Palettes}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, fig.width = 8, fig.height = 5)
+```
+
+Looking for an explanation about the config parameters? This can be found in the initialization-customization vignette. [link](TODO:addlink)
+
+## Setting up own config
+We highly encourage you to take a look at the formatting of the currently available configs.
+This can be found in the this location: 
+
+`system.file("extdata", file, package = "ROvis.utils", mustWork = TRUE)`
+Or take a look at the file on [Github](https://github.com/rivm-syso/ROvis.utils/blob/main/inst/extdata/RIVM.yaml).
+TODO: perhaps make a helper function for this?
+
+
+## Setting colors
+Colors should always be set under `colors/base_colors`
+Next the colors should be listed with a name, followed by a semicolon (:) and a hex code in string format.
+example: `green: "#39870c"`.
+
+This way the 
+
