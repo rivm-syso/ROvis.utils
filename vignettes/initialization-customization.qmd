@@ -1,0 +1,60 @@
+---
+title: "Setting up package initialization"
+format: html
+vignette: >
+  %\VignetteIndexEntry{initialization customization}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, fig.width = 8, fig.height = 5)
+```
+## Making own config
+The explanation on making you own config can be found in the "add-an-institute" vignette [link](TODO:addlink)
+
+## Simple initialization
+The first time you load the package, you might have seen the default config being loaded:
+
+> ℹ Loading ROvis.utils<br>
+> Initialising ROvis...<br>
+> Successfully initialized ROvis for institute: "Rivm", from location ~ROvis.utils/inst/extdata.<br>
+> Want to change institute? See documentation for `ro_init_config()`.`<br>
+
+The main default parameters is `institute` = "RIVM".
+Other parameters will be discussed below.
+
+Currently, we have 2 available options being shipped with the package: "RIVM" & "RIVM_ALT"
+
+> Note: the "RIVM_ALT" style is in no way assosiated with the colors from the RIVM, this is merely a placeholder for a custom config example.
+
+We encourage you to make your own, and (if allowed by your institute) upload your config to the package trough a Pull Request on our Github [page](https://github.com/rivm-syso/ROvis/pulls).
+
+## Re-initializing config
+Different config presets can be loaded by re-initializing the config with different parameters:
+`ro_init_config(institute="RIVM_ALT")`
+
+Please note that the user can change configs at any time, however the latest initialized config will be used.
+
+## Custom config location
+It might be that some institutes don't want to publish there standard colors to the package.
+For that specific reason we've also added the possibility to select a custom path.
+In case of the latter, distribution of the config file is expected to be done by the provider themselves.
+
+A custom location can be set using the `config_path` parameter.
+Example usage: `ro_init_config(config_path = "/home/usr/my_rovis_configs")`
+
+> Note:"The user is expected to supply the **folder** path to the to file.
+
+## Setting up startup config
+To make sure the user only has to setup their own config once, the user can add parameters to their environment file.
+In this case, the parameters set in the function are overwritten with the environment variables.*
+
+This can be done with either `Sys.setenv()` or interactively using `usethis::edit_r_environ()`.
+
+The parameters the user can set are `ROVIS_STYLE` & `ROVIS_STYLE_LOCATION` which correspond to the `institute` & `config_path` function parameters.
+
+> Note: The user only needs to set environment files as needed (e.g. if the config is in the packagem only `ROVIS_STYLE` is needed).
+
+*If the user want to overwrite their environment file with the functions parameters instead (e.g. for debugging) the user can do so by setting the `ignore_env` parameter to TRUE.
+Example usage: `ro_init_config(ignore_env = TRUE)`
