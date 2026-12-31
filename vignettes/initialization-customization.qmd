@@ -16,10 +16,10 @@ The explanation on making you own config can be found in the "add-an-institute" 
 ## Simple initialization
 The first time you load the package, you might have seen the default config being loaded:
 
-> ℹ Loading ROvis.utils
-> Initialising ROvis...
-> Successfully initialized ROvis for institute: "Rivm", from location ~ROvis.utils/inst/extdata.
-> Want to change institute? See documentation for `ro_init_config()`.`
+> ℹ Loading ROvis.utils<br>
+> Initialising ROvis...<br>
+> Successfully initialized ROvis for institute: "Rivm", from location ~ROvis.utils/inst/extdata.<br>
+> Want to change institute? See documentation for `ro_init_config()`.`<br>
 
 The main default parameters is `institute` = "RIVM".
 Other parameters will be discussed below.

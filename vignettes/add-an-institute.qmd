@@ -8,10 +8,17 @@ vignette: >
 ---
 
 ```{r setup, include=FALSE}
+library(dplyr)
+library(tidyr)
+library(lubridate)
+library(ggplot2)
+library(ROvis.utils) # nolint: missing_package_linter
+ro_init_config(institute = "RIVM", config_path = "../inst/extdata/", ignore_env = TRUE) # Not needed but for clarity
 knitr::opts_chunk$set(echo = TRUE, fig.width = 8, fig.height = 5)
 ```
 
-Looking for an explanation about the config parameters? This can be found in the initialization-customization vignette. [link](TODO:addlink)
+Looking for an explanation about the config parameters, or loading your own config?
+This can be found in the initialization-customization vignette. [link](TODO:addlink)
 
 ## Setting up own config
 We highly encourage you to take a look at the formatting of the currently available configs.
@@ -23,9 +30,75 @@ TODO: perhaps make a helper function for this?
 
 
 ## Setting colors
-Colors should always be set under `colors/base_colors`
+Colors should always be set under `colors/base_colors`.
 Next the colors should be listed with a name, followed by a semicolon (:) and a hex code in string format.
-example: `green: "#39870c"`.
 
-This way the 
+example:
+```{yaml}
+my_institute:
+  colors:
+    base_colors:
+      donkergroen: "#275937"
+      hemelblauw: "#007bc7"
+```
+
+
+This way the package reads, and loads all your colors (together with R's base colors `grDevices::colors()`).
+Using `ro_color("my_green")`, you can check if your color is loaded correctly:
+
+```{r}
+ro_color("donkergroen")
+```
+
+## Setting palettes
+Palettes should always be set under `colors/palettes`.
+Next the palette name should be listed with a list of colors.
+Note that multiple palettes are supported.
+
+example:
+```{yaml}
+my_institute:
+  colors:
+    palettes:
+      my_palette_1:
+        - red
+        - donkergroen
+        - hemelblauw
+      palette_2:
+        - red
+        - green
+        - blue
+```
+
+> Please note that the provided colors should be either a R base color or a custom color listed in `base_colors` (see section "Setting colors").
+
+color palettes can be visualised using `ro_show_colors()`.
+
+```{r}
+ro_show_colors(palette_name = "gender_unc")
+```
+
+## Tints
+ROvis also supports tint variants of the listed colors.
+Tints are listed using {colorname}_tintxx, where `colorname` is one of the provided colors, and `xx` is the percentage of the tint.
+Note that the percentage below 100% makes the color lighter, and above 100% makes the color darker.
+Tints are also supported as color variants in the config.
+
+Example:
+```{r}
+ro_show_colors(palette="custom", custom_colors = c("robijnrood_tint150","robijnrood","robijnrood_tint50"))
+```
+
+> Note: tints listed in the config are loaded, tints not listed are calculated.
+
+
+## WIP
+
+---
+
+## Setting fonts
+WIP
+
+## Setting other options
+WIP
 
